@@ -49,7 +49,7 @@ tr.det td { background:var(--panel); padding:4px 14px 16px; }
 .box h3 { font-size:14px; font-weight:600; margin:0 0 4px; }
 .src { font-size:12px; color:var(--muted); margin-bottom:10px; }
 .bud { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-bottom:12px; }
-.bud div { border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+.bud > div { border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
 .bud .l { font-size:11px; color:var(--muted); }
 .bud .x { font-variant-numeric:tabular-nums; }
 .txt { white-space:pre-line; font-size:12px; line-height:1.6; margin:2px 0 10px; }
@@ -81,6 +81,51 @@ input.minput { min-width:160px; padding:7px 10px; border:1px solid var(--line); 
 .news a.chip:hover { background:var(--bg); }
 .method { font-size:12px; color:var(--muted); line-height:1.7; margin-top:20px; }
 .method summary { color:var(--fg); }
+@media (max-width: 640px) {
+  .wrap { padding:18px 12px 40px; }
+  h1 { font-size:22px; line-height:1.3; }
+  .lede { font-size:13px; margin-bottom:14px; }
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .controls select, .controls input.minput { width:100%; min-width:0; font-size:16px; }
+  .controls label.c { align-self:end; padding-bottom:8px; font-size:13px; }
+  .kpis { grid-template-columns:1fr 1fr; gap:8px; margin-bottom:20px; }
+  .kpis .kpi:last-child { grid-column:1 / -1; }
+  .card { padding:12px; }
+  .kpi .val { font-size:22px; }
+  .tip { display:none; }
+  .mcard h2 { font-size:16px; }
+  .nline .nq { min-width:0; width:100%; }
+  .news a.chip { font-size:11px; }
+  th { position:static; }
+  #mtbl th:nth-child(6), #mtbl td:nth-child(6) { display:none; }
+  #mtbl th, #mtbl td { padding:6px 8px; font-size:12px; }
+  #tbl thead { display:none; }
+  #tbl, #tbl tbody { display:block; width:100%; }
+  #tbl tr.main { display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; padding:12px; border-bottom:1px solid var(--line); }
+  #tbl tr.main.open { background:var(--panel); border-bottom-color:transparent; }
+  #tbl tr.main td { display:block; border:0; padding:0; background:none; font-size:13px; text-align:left; white-space:normal; min-width:0; }
+  #tbl tr.main td::before { display:block; font-size:11px; color:var(--muted); }
+  #tbl tr.main td:nth-child(1) { grid-column:1 / -1; font-size:14px; margin-bottom:2px; }
+  #tbl tr.main td:nth-child(2)::before { content:'유형'; }
+  #tbl tr.main td:nth-child(3)::before { content:'지역'; }
+  #tbl tr.main td:nth-child(4)::before { content:'상세지역'; }
+  #tbl tr.main td:nth-child(5)::before { content:'주관기관'; }
+  #tbl tr.main td:nth-child(6) { grid-column:1 / -1; }
+  #tbl tr.main td:nth-child(6)::before { content:'세부사업명'; }
+  #tbl tr.main td:nth-child(7)::before { content:'지정시점'; }
+  #tbl tr.main td:nth-child(8)::before { content:'26년 예산(백만원)'; }
+  #tbl tr.main td:nth-child(9)::before { content:'27년 예산(정부안, 백만원)'; }
+  #tbl tr.main td:nth-child(9) { font-weight:600; }
+  #tbl tr.main td:nth-child(10) { grid-column:1 / -1; }
+  #tbl tr.main td:nth-child(10)::before { content:'지역구 국회의원(정당)'; }
+  #tbl tr.det, #tbl tr.det td { display:block; }
+  #tbl tr.det td { padding:0 10px 14px; border-bottom:1px solid var(--line); }
+  #tbl td.empty { display:block; }
+  .det-grid { grid-template-columns:1fr; }
+  .bud { grid-template-columns:repeat(3, 1fr); gap:6px; }
+  .bud > div { padding:4px 6px; }
+  .box { padding:10px; }
+}
 footer { font-size:12px; color:var(--muted); margin-top:30px; border-top:1px solid var(--line); padding-top:12px; }
 </style>
 </head>
@@ -153,7 +198,7 @@ footer { font-size:12px; color:var(--muted); margin-top:30px; border-top:1px sol
   <section>
     <h2>지역구 의원별 연계 사업 <span class="pill" id="mcount">—</span></h2>
     <p class="hint">선택한 조건의 사업을 주관기관 소재지 지역구로 묶었습니다. 한 사업이 여러 지역구에 걸치면 각 의원에게 모두 셉니다.</p>
-    <div class="tblwrap"><table>
+    <div class="tblwrap"><table id="mtbl">
       <thead><tr><th>의원</th><th>정당</th><th>지역구</th><th class="n">연계 사업 수</th><th class="n">27년 예산 합계(백만원)</th><th>주요 사업</th></tr></thead>
       <tbody id="mbody"></tbody>
     </table></div>
